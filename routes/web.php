@@ -40,7 +40,7 @@ use Darryldecode\Cart\Cart;
 |
 */
 
-Route::get('/login', function () {
+Route::get('/', function () {
     return view('auth.login');
 });
 
@@ -63,7 +63,7 @@ Route::match(['get', 'post'], '/vider', function(){
     session()->forget('parnier_pack');
 });
 
-Route::get('/', [FrontEndController::class, 'index'])->name('frontend.index');
+//Route::get('/', [FrontEndController::class, 'index'])->name('frontend.index');
 Route::get('allPromoProduit', [FrontEndController::class, 'allPromoProduit'])->name('allPromoProduit');
 
 //a propos de nous
