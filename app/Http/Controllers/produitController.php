@@ -83,8 +83,8 @@ class produitController extends Controller
             'prix_achat' => 'required|integer|min:0',
             'price' => 'required|integer|min:0',
             'prix_minimum' => 'required|integer|min:0',
-            'prix_technicien' => 'required|integer|min:0',
-            'categori_id' => 'required',
+            'prix_revendeur' => 'required|integer|min:0',
+            'categori_id' => 'nullable',
             'stock' => 'required|integer|min:0'
 
         ]);
@@ -97,10 +97,10 @@ class produitController extends Controller
         $produits->categori_id = $request->input('categori_id');
         $produits->prix_achat = $request->input('prix_achat');
         $produits->price = $request->input('price');
-        $produits->prix_technicien = $request->input('prix_technicien');
+        $produits->prix_revendeur = $request->input('prix_revendeur');
         $produits->prix_minimum = $request->input('prix_minimum');
         $produits->stock = $request->input('stock');
-        $produits->fabricant = $request->input('fabricant');
+        
 
         if ($file = $request->file('image_produit')) {
             $fileName = hexdec(uniqid()) . '.' . $file->getClientOriginalExtension();
@@ -161,7 +161,25 @@ class produitController extends Controller
      */
     public function destroy(string $id)
     {
-        Produit::where('id', $id)->delete();
+        $produit = Produit::with('comptes')->find( $id);
+
+        $comptes = $produit->comptes;
+        foreach($comptes as $compte){
+            $compte->montant -= $compte->pivot->montant;
+        }
+        $produit->comptes()->detach();
+        //supprimer l'image du produit
+        if($produit->image_produit){
+            $imagePath1 = public_path('images/produits/' . $produit->image_produit);
+            $imagePath2 = public_path('storage/images/produits/' . $produit->image_produit);
+            if (file_exists($imagePath1)) {
+                unlink($imagePath1);
+            } elseif (file_exists($imagePath2)) {
+                unlink($imagePath2);
+            }
+        }
+        $produit->delete();
+        
         session()->flash("message", "vous avez supprime ce produit...");
         return redirect()->route('produit.index');
     }

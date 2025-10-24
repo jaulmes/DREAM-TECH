@@ -20,7 +20,7 @@ class AjouterProduit extends Component
     use WithFileUploads;
 
     public $name, $description, $categori_id, $prix_achat, $price,
-           $prix_minimum, $prix_technicien, $stock, $fabricant,
+           $prix_minimum, $prix_revendeur, $stock,
            $image_produit, $fournisseur_id, $compte_principal_id, 
            $montant_principal, $compte_secondaire_id, $montant_secondaire,
            $categories, $fournisseurs, $comptes;
@@ -30,14 +30,13 @@ class AjouterProduit extends Component
         return [
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'categori_id' => 'required',
+            'categori_id' => 'nullable',
             'prix_achat' => 'required|integer|min:0',
             'price' => 'required|integer|min:0',
             'prix_minimum' => 'required|integer|min:0',
-            'prix_technicien' => 'required|integer|min:0',
+            'prix_revendeur' => 'required|integer|min:0',
             'stock' => 'required|integer|min:0',
-            'fabricant' => 'nullable|string',
-            'fournisseur_id' => 'required|exists:fournisseurs,id',
+            'fournisseur_id' => 'nullable|exists:fournisseurs,id',
             'image_produit' => 'nullable|image|max:2048',
         ];
     }
@@ -68,18 +67,19 @@ class AjouterProduit extends Component
 
         DB::beginTransaction();
         try {
-            // Création du produit
-            $produit = new Produit([
-                'name' => $this->name,
-                'description' => $this->description,
-                'categori_id' => $this->categori_id,
-                'prix_achat' => $this->prix_achat,
-                'price' => $this->price,
-                'prix_technicien' => $this->prix_technicien,
-                'prix_minimum' => $this->prix_minimum,
-                'stock' => $this->stock,
-                'fabricant' => $this->fabricant,
-            ]);
+            
+
+            $produit = new Produit();
+
+            $produit->name = $this->name;
+            $produit->description = $this->description;
+            $produit->categori_id = $this->categori_id;
+            $produit->prix_achat = $this->prix_achat;
+            $produit->price = $this->price;
+            $produit->prix_revendeur = $this->prix_revendeur;
+            $produit->prix_minimum = $this->prix_minimum;
+            $produit->stock = $this->stock;
+            $produit->save();
 
             // Gestion de l'image
             if ($this->image_produit) {

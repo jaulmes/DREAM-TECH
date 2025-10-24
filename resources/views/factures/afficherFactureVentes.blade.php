@@ -187,7 +187,7 @@
         }
         div.content{
             position: fixed; 
-            background-image: url('logo.jpg');
+            background-image: url('logo-bg.jpg');
             background-repeat: no-repeat;
             background-position: center;
             opacity: 0.5;
@@ -246,7 +246,7 @@
             <div class="company-info">
               <div class="title">
                 <strong>
-                    <p><span class="solergy">S<img src="{{ public_path('logo.jpg')}}" alt="" style="width: 70px; height: 65px">LERGY</span> <br> <span class="solution">SOLUTIONS SARL</span></p>
+                    <p><span class="solergy">DREAM</span> <br> <span class="solution">TECH</span></p>
                 </strong>
               </div>
               <div class="description">

@@ -33,7 +33,7 @@ class CatalogueProformat extends Component
                 'name' => $produit->name,
                 'price' => $produit->price,
                 'prix_catalogue' => $produit->price,
-                'prix_technicien' => $produit->prix_technicien,
+                'prix_revendeur' => $produit->prix_revendeur,
                 'prix_minimum' => $produit->prix_minimum,
                 'prix_promo' => $produit->prix_promo,
                 'prix_achat' => $produit->prix_achat,

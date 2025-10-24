@@ -78,12 +78,12 @@
                                     </div>
                                 </div>
 
-                                <!-- Prix technicien -->
+                                <!-- Prix revendeur -->
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="prix_technicien" class="form-label">Prix technicien</label>
-                                        <input name="prix_technicien" value="{{ old('prix_technicien', $produit->prix_technicien) }}" type="number" class="form-control @error('prix_technicien') is-invalid @enderror" id="prix_technicien" placeholder="Entrer le prix technicien">
-                                        @error('prix_technicien')
+                                        <label for="prix_revendeur" class="form-label">Prix revendeur</label>
+                                        <input name="prix_revendeur" value="{{ old('prix_revendeur', $produit->prix_revendeur) }}" type="number" class="form-control @error('prix_revendeur') is-invalid @enderror" id="prix_revendeur" placeholder="Entrer le prix technicien">
+                                        @error('prix_revendeur')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>

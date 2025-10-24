@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   @yield("extra-meta")
-  <title>Solergy Solutions</title>
+  <title>DREAM-TECH</title>
   
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
@@ -54,7 +54,6 @@
             </button>
           </form>
         </li>
-        <livewire:notification-component wire:click="markReadNotification()" />
       </ul>
       <!--defilement des messages notifications-->
       
@@ -84,7 +83,7 @@
 
     <!-- Footer -->
     <footer class="main-footer text-center bg-light py-3">
-      <strong>&copy; 2025 Solergy Solutions. Tous droits réservés.</strong>
+      <strong>&copy; 2025 Dream-Tech. Tous droits réservés.</strong>
       <div class="float-right d-none d-sm-inline-block">
         <b>Version</b> 3.2.0
       </div>

@@ -38,7 +38,7 @@
 
     <div class="login-container">
         <div class="text-center">
-            <img src="{{ asset('logo.jpg') }}" alt="Logo" class="logo mb-3">
+            <img src="{{ asset('logo.png') }}" alt="Logo" class="logo mb-3">
         </div>
         <div class="card login-card">
             <div class="card-body">

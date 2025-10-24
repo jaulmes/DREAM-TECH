@@ -78,11 +78,11 @@
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <input wire:model="prix_technicien" type="number" step="0.01" 
-                                           class="form-control @error('prix_technicien') is-invalid @enderror" 
-                                           id="prix_technicien" placeholder="Prix technicien">
-                                    <label for="prix_technicien">Prix technicien</label>
-                                    @error('prix_technicien') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                    <input wire:model="prix_revendeur" type="number" step="0.01" 
+                                           class="form-control @error('prix_revendeur') is-invalid @enderror" 
+                                           id="prix_revendeur" placeholder="Prix technicien">
+                                    <label for="prix_revendeur">Prix revendeur</label>
+                                    @error('prix_revendeur') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
@@ -108,20 +108,7 @@
                                     @error('stock') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <div class="form-floating">
-                                    <input wire:model="fabricant" type="text" 
-                                           class="form-control @error('fabricant') is-invalid @enderror" 
-                                           id="fabricant" placeholder="Fabricant">
-                                    <label for="fabricant">Fabricant</label>
-                                    @error('fabricant') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Fournisseur -->
-                        <div class="row g-3 mb-4">
+                            <!-- Fournisseur -->
                             <div class="col-md-6">
                                 <div class="form-floating">
                                     <select wire:model="fournisseur_id" class="form-select @error('fournisseur_id') is-invalid @enderror" 
@@ -136,7 +123,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <!-- Section Comptes - Affichée seulement si stock > 0 -->
                         @if($this->afficher_compte())
                             <div class="alert alert-info">

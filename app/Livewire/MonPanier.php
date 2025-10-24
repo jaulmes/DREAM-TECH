@@ -18,6 +18,7 @@ class MonPanier extends Component
     protected $listeners = ['ProduitAjoute' => 'updateCart',
                             'produitAjoute' => '$refresh',
                             'panierVide' => 'updateCart',
+                            'venteEnregistre'=> 'updateCart',
                             'prix_change' => 'updateCart'];
 
 
